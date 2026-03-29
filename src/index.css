@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+
+  /* Colors from Logo & G1 Reference */
+  --color-cristal-blue: #004A99;
+  --color-cristal-red: #C4170C;
+  --color-cristal-yellow: #FFF200;
+  --color-cristal-dark: #1A1A1A;
+  --color-cristal-light: #FFFFFF;
+  --color-cristal-gray: #F2F2F2;
+  --color-cristal-vibrant-blue: #0070F3;
+  --color-cristal-vibrant-red: #FF0000;
+  --color-cristal-vibrant-yellow: #FFEA00;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+}
+
+body {
+  @apply bg-white text-cristal-dark font-sans antialiased;
+}
+
+/* G1 Style Layout Helpers */
+.g1-container {
+  @apply max-w-[1140px] mx-auto px-4;
+}
+
+.g1-sidebar-card {
+  @apply bg-white border-t-4 border-cristal-blue p-4 mb-6 shadow-sm hover:shadow-md transition-shadow;
+}
+
+.g1-sidebar-title {
+  @apply text-cristal-blue font-black text-lg uppercase tracking-tight mb-4 flex items-center gap-2;
+}
+
+.mesh-bg {
+  background: linear-gradient(-45deg, #f8f9fa, #e9ecef, #dee2e6, #f8f9fa);
+  background-size: 400% 400%;
+  animation: mesh 15s ease infinite;
+}
+
+.mesh-bg-vibrant {
+  background: linear-gradient(-45deg, #004A99, #0070F3, #1A1A1A, #004A99);
+  background-size: 400% 400%;
+  animation: mesh 15s ease infinite;
+}
+
+@keyframes mesh {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+}
+
+.link-button {
+  @apply w-full py-5 px-6 bg-white/80 backdrop-blur-sm border border-white/60 rounded-3xl flex items-center justify-between hover:border-cristal-blue/50 hover:shadow-[0_20px_40px_-15px_rgba(0,74,153,0.15)] hover:-translate-y-1 transition-all duration-500;
+}
+
+.featured-link {
+  @apply border-cristal-blue/30 bg-gradient-to-r from-white to-blue-50/50 shadow-[0_10px_30px_-10px_rgba(0,74,153,0.1)];
+}
+
+.link-icon {
+  @apply w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3;
+}
+
+/* News Specifics */
+.news-title-hero {
+  @apply text-4xl sm:text-5xl font-black text-cristal-red leading-[1.1] tracking-tighter hover:opacity-80 transition-opacity;
+}
+
+.news-title-list {
+  @apply text-xl font-black text-cristal-dark leading-tight hover:text-cristal-blue transition-colors;
+}
+
+.news-summary {
+  @apply text-gray-500 text-sm font-medium leading-relaxed;
+}
+
+.breaking-news-ticker {
+  @apply overflow-hidden whitespace-nowrap bg-cristal-blue text-white py-2;
+}
+
+.breaking-news-content {
+  @apply inline-block animate-marquee;
+}
